@@ -26,6 +26,7 @@ const createWindow = () => {
     console.log("CPU Usage (%): " + (v * 100).toFixed(2)); 
     console.log("Mem Usage (%): " + (os.freememPercentage() * 100).toFixed(2)); 
     console.log("Total Mem (GB): " + (os.totalmem() / 1024).toFixed(2)); 
+    console.log(`System: ${os.platform()}`);
   }); 
 };
 
