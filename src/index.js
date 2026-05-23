@@ -1,3 +1,4 @@
+const os = require('os-utils');
 const { app, BrowserWindow } = require('electron');
 const path = require('node:path');
 
@@ -6,26 +7,30 @@ if (require('electron-squirrel-startup')) {
   app.quit();
 }
 
-const createWindow = () => {
-  // Create the browser window.
-  const mainWindow = new BrowserWindow({
-    width: 800,
-    height: 600,
-    webPreferences: {
-      preload: path.join(__dirname, 'preload.js'),
-    },
-  });
+const createWindow = () => { 
+  // Create the browser window. 
+  const mainWindow = new BrowserWindow({ 
+    width: 1000, 
+    height: 400, 
+    icon: path.join(__dirname, "images.jpg"),
+    webPreferences: { 
+      nodeIntegration: true,
+      contextIsolation: false 
+    } 
+  }); 
 
-  // and load the index.html of the app.
-  mainWindow.loadFile(path.join(__dirname, 'index.html'));
+  // and load the index.html of the app. 
+  mainWindow.loadFile(path.join(__dirname, "index.html")); 
 
-  // Open the DevTools.
-  mainWindow.webContents.openDevTools();
+  os.cpuUsage(function(v) { 
+    console.log("CPU Usage (%): " + (v * 100).toFixed(2)); 
+    console.log("Mem Usage (%): " + (os.freememPercentage() * 100).toFixed(2)); 
+    console.log("Total Mem (GB): " + (os.totalmem() / 1024).toFixed(2)); 
+  }); 
 };
 
 // This method will be called when Electron has finished
 // initialization and is ready to create browser windows.
-// Some APIs can only be used after this event occurs.
 app.whenReady().then(() => {
   createWindow();
 
@@ -38,14 +43,9 @@ app.whenReady().then(() => {
   });
 });
 
-// Quit when all windows are closed, except on macOS. There, it's common
-// for applications and their menu bar to stay active until the user quits
-// explicitly with Cmd + Q.
+// Quit when all windows are closed, except on macOS.
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') {
     app.quit();
   }
 });
-
-// In this file you can include the rest of your app's specific main process
-// code. You can also put them in separate files and import them here.
